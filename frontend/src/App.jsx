@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from "react";
-import { api } from "./api.js";
+import { api, IS_DEMO_MODE, resetDemoState } from "./api.js";
 import FlagList from "./components/FlagList.jsx";
 import FlagEditor from "./components/FlagEditor.jsx";
 import CreateFlagModal from "./components/CreateFlagModal.jsx";
@@ -76,6 +76,19 @@ export default function App() {
           <span>
             {flags.length} flags · {enabledCount} on
           </span>
+          {IS_DEMO_MODE && (
+            <button
+              className="btn ghost small"
+              onClick={() => {
+                const seeded = resetDemoState();
+                setFlags(seeded);
+                setSelectedKey(seeded[0]?.key ?? null);
+                setError("");
+              }}
+            >
+              Reset demo
+            </button>
+          )}
           <HealthBadge health={health} />
         </div>
       </header>
@@ -139,6 +152,7 @@ export default function App() {
 }
 
 function HealthBadge({ health }) {
+  if (IS_DEMO_MODE) return <span className="pill demo">Demo mode · In-browser</span>;
   if (!health) return <span className="pill bad">API offline</span>;
   if (health.status === "ok") return <span className="pill good">All systems normal</span>;
   return (

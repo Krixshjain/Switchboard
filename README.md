@@ -4,6 +4,8 @@
 
 Built by **Krish Jain** · **Stack:** FastAPI · PostgreSQL · Redis · React (Vite) · Docker · GitHub Actions
 
+**Live Interactive Demo:** https://krixshjain.github.io/Switchboard/ *(runs the Switchboard evaluation engine in-browser using `localStorage`; run locally with Docker for the full FastAPI + PostgreSQL + Redis backend)*
+
 ---
 
 ## Why I built Switchboard
@@ -237,6 +239,8 @@ if flags.is_enabled("new-checkout", user_id="user_42", attributes={"country": "I
 2. **Frontend:** Installs dependencies with `npm ci` and verifies the production Vite build (`npm run build`).
 3. **Integration:** Boots the full Docker Compose stack, runs `/health`, seeds flags, and verifies `/api/v1/evaluate` through `nginx`.
 4. **Publish:** On `main`, builds and pushes backend and frontend images to GitHub Container Registry (`ghcr.io`).
+
+`.github/workflows/pages.yml` also builds the dashboard in browser-demo mode (`VITE_DEMO_MODE=true`) and deploys it to GitHub Pages on pushes to `main`.
 
 ---
 

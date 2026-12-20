@@ -58,6 +58,7 @@ code, .mono { font-family: var(--mono); }
 .pill.good { background: var(--green-soft); color: var(--green); }
 .pill.warn { background: #3a2a07; color: var(--amber); }
 .pill.bad { background: #3b1414; color: var(--red); }
+.pill.demo { background: var(--blue-soft); color: #93c5fd; }
 
 .banner {
   margin: 12px 24px 0; padding: 10px 14px; border-radius: var(--radius);

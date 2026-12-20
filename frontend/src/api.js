@@ -1,3 +1,7 @@
+import { demoApi, resetDemoState } from "./demoApi.js";
+
+export const IS_DEMO_MODE = import.meta.env.VITE_DEMO_MODE === "true";
+
 const BASE = import.meta.env.VITE_API_URL || "";
 
 async function request(path, options = {}) {
@@ -16,7 +20,7 @@ async function request(path, options = {}) {
   return body;
 }
 
-export const api = {
+const httpApi = {
   health: () => request("/health"),
   listFlags: () => request("/api/v1/flags"),
   createFlag: (data) => request("/api/v1/flags", { method: "POST", body: JSON.stringify(data) }),
@@ -32,3 +36,6 @@ export const api = {
   audit: (flagKey, limit = 20) =>
     request(`/api/v1/audit?limit=${limit}${flagKey ? `&flag_key=${flagKey}` : ""}`),
 };
+
+export const api = IS_DEMO_MODE ? demoApi : httpApi;
+export { resetDemoState };
