@@ -42,12 +42,12 @@ export default function RulesEditor({ rules, onChange }) {
             value={rule.values}
             onChange={(e) => update(i, "values", e.target.value)}
           />
-          <button className="btn ghost icon" aria-label="Remove rule" onClick={() => remove(i)}>
+          <button type="button" className="btn ghost icon" aria-label="Remove rule" onClick={() => remove(i)}>
             ×
           </button>
         </div>
       ))}
-      <button className="btn ghost small" onClick={add}>
+      <button type="button" className="btn ghost pill-btn small" onClick={add}>
         + Add rule
       </button>
     </div>

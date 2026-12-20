@@ -40,7 +40,7 @@ export default function EvaluatePanel({ flag }) {
   };
 
   return (
-    <div className="card">
+    <div className="card stone">
       <h2>Test evaluation</h2>
       <form onSubmit={run}>
         <label className="field">
@@ -56,8 +56,11 @@ export default function EvaluatePanel({ flag }) {
             onChange={(e) => setAttrs(e.target.value)}
           />
         </label>
-        <button className="btn primary" disabled={!userId.trim()}>
-          Evaluate
+        <button className="btn primary pill-btn" disabled={!userId.trim()}>
+          <span>Evaluate</span>
+          <span className="btn-circle" aria-hidden="true">
+            →
+          </span>
         </button>
       </form>
 

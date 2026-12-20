@@ -62,16 +62,20 @@ export default function FlagEditor({ flag, onSaved, onDeleted, onToggle }) {
     <div className="editor">
       <div className="editor-head">
         <div>
-          <code className="flag-key big">{flag.key}</code>
+          <div className="editor-tags">
+            <code className="key-chip">#{flag.key}</code>
+            <span className="muted small mono">v{flag.version}</span>
+            <span className="muted small">Updated {new Date(flag.updated_at).toLocaleString()}</span>
+          </div>
           <h1>{flag.name}</h1>
-          <p className="muted small">
-            v{flag.version} · updated {new Date(flag.updated_at).toLocaleString()}
-          </p>
         </div>
         <div className="kill-switch">
-          <span className={flag.enabled ? "status on" : "status"}>
-            {flag.enabled ? "Serving" : "Off for everyone"}
-          </span>
+          <div className="kill-copy">
+            <span className="kicker">Kill switch</span>
+            <span className={flag.enabled ? "status on" : "status"}>
+              {flag.enabled ? "Serving live" : "Off for everyone"}
+            </span>
+          </div>
           <Toggle checked={flag.enabled} onChange={onToggle} label="Kill switch" />
         </div>
       </div>
@@ -80,7 +84,7 @@ export default function FlagEditor({ flag, onSaved, onDeleted, onToggle }) {
         <div className="card">
           <h2>Configuration</h2>
           <label className="field">
-            <span>Name</span>
+            <span>Display name</span>
             <input className="input" value={form.name} onChange={(e) => set("name")(e.target.value)} />
           </label>
           <label className="field">
@@ -94,9 +98,10 @@ export default function FlagEditor({ flag, onSaved, onDeleted, onToggle }) {
           </label>
 
           <div className="field">
-            <span>
-              Percentage rollout <strong className="accent">{form.rollout_percentage}%</strong>
-            </span>
+            <div className="field-inline">
+              <span>Percentage rollout</span>
+              <strong className="accent mono">{form.rollout_percentage}%</strong>
+            </div>
             <input
               type="range"
               min="0"
@@ -105,8 +110,8 @@ export default function FlagEditor({ flag, onSaved, onDeleted, onToggle }) {
               onChange={(e) => set("rollout_percentage")(Number(e.target.value))}
             />
             <p className="hint">
-              Users whose bucket MD5(key:user_id) % 100 is below this value get the flag.
-              Raising it never removes users who already have it.
+              Users whose bucket <code className="mono">MD5(key:user_id) % 100</code> is below this
+              cutoff receive the flag. Raising it never drops existing users.
             </p>
           </div>
 
@@ -124,14 +129,22 @@ export default function FlagEditor({ flag, onSaved, onDeleted, onToggle }) {
           <RulesEditor rules={form.rules} onChange={set("rules")} />
 
           <div className="actions">
-            <button className="btn primary" disabled={!dirty || saving} onClick={save}>
-              {saving ? "Saving…" : "Save changes"}
+            <button type="button" className="btn primary pill-btn" disabled={!dirty || saving} onClick={save}>
+              <span>{saving ? "Saving…" : "Save changes"}</span>
+              <span className="btn-circle" aria-hidden="true">
+                →
+              </span>
             </button>
-            <button className="btn ghost" disabled={!dirty} onClick={() => setForm(toForm(flag))}>
+            <button
+              type="button"
+              className="btn ghost pill-btn"
+              disabled={!dirty}
+              onClick={() => setForm(toForm(flag))}
+            >
               Reset
             </button>
             <span className="spacer" />
-            <button className="btn danger" onClick={remove}>
+            <button type="button" className="btn danger pill-btn" onClick={remove}>
               Delete
             </button>
           </div>

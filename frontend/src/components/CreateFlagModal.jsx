@@ -42,9 +42,10 @@ export default function CreateFlagModal({ onClose, onCreated }) {
   return (
     <div className="overlay" onClick={onClose}>
       <form className="modal" onClick={(e) => e.stopPropagation()} onSubmit={submit}>
+        <p className="kicker">Create</p>
         <h2>New feature flag</h2>
         <label className="field">
-          <span>Name</span>
+          <span>Display name</span>
           <input
             autoFocus
             className="input"
@@ -54,7 +55,7 @@ export default function CreateFlagModal({ onClose, onCreated }) {
           />
         </label>
         <label className="field">
-          <span>Key (used by your code)</span>
+          <span>Key (used by your SDK)</span>
           <input
             className="input mono"
             value={effectiveKey}
@@ -76,11 +77,14 @@ export default function CreateFlagModal({ onClose, onCreated }) {
         <p className="hint">New flags start off at 0% rollout so nothing ships by accident.</p>
         {error && <p className="msg bad">{error}</p>}
         <div className="actions">
-          <button type="button" className="btn ghost" onClick={onClose}>
+          <button type="button" className="btn ghost pill-btn" onClick={onClose}>
             Cancel
           </button>
-          <button className="btn primary" disabled={!name || !effectiveKey || busy}>
-            Create flag
+          <button className="btn primary pill-btn" disabled={!name || !effectiveKey || busy}>
+            <span>Create flag</span>
+            <span className="btn-circle" aria-hidden="true">
+              →
+            </span>
           </button>
         </div>
       </form>
